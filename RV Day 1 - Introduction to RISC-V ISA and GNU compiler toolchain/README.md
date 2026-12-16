@@ -662,7 +662,147 @@ a reliable way to calculate the exact maximum integer. The `pow()`
 function uses floating-point arithmetic, which cannot represent every
 64-bit integer exactly. Prefer `ULLONG_MAX` for the actual C program.
 
-## 15. Categories of Arithmetic Operations
+15.GNU Compiler Collection (GCC)
+
+Introduction to GCC
+
+GCC stands for GNU Compiler Collection. It is an open-source compiler system developed by the GNU Project. It supports several programming languages, including C, C++, and Fortran.
+
+GCC converts high-level programming languages into low-level machine instructions that can be understood and executed by a processor.
+
+In RISC-V architecture, the RISC-V GCC cross-compiler is used to convert C programs into RISC-V assembly language and machine code.
+
+Role of GCC in RISC-V Architecture
+
+GCC plays an important role in the RISC-V software development process. It converts a C program into instructions compatible with the RISC-V processor architecture.
+
+The compilation process involves the following stages:
+
+- Preprocessing: Processes header files, macros, and preprocessor directives.
+- Compilation: Converts the preprocessed C program into assembly language.
+- Assembly: Converts assembly instructions into machine-code object files.
+- Linking: Combines object files and required libraries to generate the final executable file.
+
+GCC Compilation Flow
+
+       C Source Program
+           (program.c)
+                |
+                v
+          Preprocessor
+                |
+                v
+          Compiler (GCC)
+                |
+                v
+        Assembly Code (.s)
+                |
+                v
+          GNU Assembler
+                |
+                v
+        Object File (.o)
+                |
+                v
+           GNU Linker
+                |
+                v
+       Executable File (.elf)
+                |
+                v
+          RISC-V Processor
+
+RISC-V GNU Compiler Toolchain
+
+The RISC-V GNU toolchain provides the necessary tools to compile, assemble, link, and inspect programs for RISC-V processors.
+
+Important tools include:
+
+- riscv64-unknown-elf-gcc: Compiles C programs for RISC-V.
+- riscv64-unknown-elf-as: Converts assembly language into machine code.
+- riscv64-unknown-elf-ld: Links object files.
+- riscv64-unknown-elf-objdump: Displays assembly instructions and machine-code information.
+- riscv64-unknown-elf-gdb: Used for debugging RISC-V programs.
+
+Installation of RISC-V GCC in Ubuntu
+
+Update the Ubuntu package list:
+
+sudo apt update
+
+Install the RISC-V GCC compiler and binutils:
+
+sudo apt install gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf
+
+Check the compiler version:
+
+riscv64-unknown-elf-gcc --version
+
+Compilation Commands
+
+Compile a C program:
+
+riscv64-unknown-elf-gcc -march=rv64i -mabi=lp64 program.c -o program.elf
+
+Generate RISC-V assembly code:
+
+riscv64-unknown-elf-gcc -S -march=rv64i -mabi=lp64 program.c
+
+Generate an object file:
+
+riscv64-unknown-elf-gcc -c -march=rv64i -mabi=lp64 program.c -o program.o
+
+Display machine instructions:
+
+riscv64-unknown-elf-objdump -d program.elf
+
+Example: Integer Addition Using GCC
+
+C program:
+
+#include <stdio.h>
+
+int main()
+{
+    int a = 10, b = 20;
+    int sum = a + b;
+
+    printf("Sum = %d\n", sum);
+
+    return 0;
+}
+
+Compile the program:
+
+riscv64-unknown-elf-gcc -S -march=rv64i -mabi=lp64 addition.c
+
+The compiler generates RISC-V assembly instructions. An addition operation can be represented using the "add" instruction.
+
+Example:
+
+add a0, a1, a2
+
+This instruction adds the values stored in registers "a1" and "a2" and stores the result in register "a0".
+
+Advantages of GCC
+
+- Open-source and freely available.
+- Supports multiple programming languages.
+- Generates optimized machine code.
+- Supports cross-compilation for different processor architectures.
+- Provides debugging and optimization options.
+- Supports RISC-V instruction set architectures.
+
+Applications of GCC in RISC-V
+
+- Developing embedded systems.
+- Compiling C programs for RISC-V processors.
+- Generating assembly and machine code.
+- Testing RISC-V instruction execution.
+- Developing operating systems and low-level software.
+- Analyzing processor instructions and architecture.
+
+## 16. Categories of Arithmetic Operations
 
 The presentation groups arithmetic operations into four categories:
 
@@ -690,7 +830,7 @@ floating-point multiplication/division as topics.
 The supplied images do not show a complete floating-point C program or a
 detailed floating-point instruction example, so none is assumed here.
 
-## 16. Summary
+## 17. Summary
 
 -   RISC-V is an open and modular RISC instruction set architecture.
 -   The ISA provides an abstract interface between software and
